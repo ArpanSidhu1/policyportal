@@ -3,113 +3,7 @@
 <head>
     <title>Policy Portal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            background: linear-gradient(135deg, #eef2ff, #f8f9fa);
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
-        }
-
-        /* ── Navbar ── */
-        .navbar { box-shadow: 0 2px 8px rgba(0,0,0,0.08); z-index: 100; position: relative; }
-        .navbar-brand span { color: #4f46e5; }
-
-        /* ── App Shell ── */
-        .app-shell { display: flex; min-height: calc(100vh - 62px); }
-
-        /* ── Left Nav Sidebar ── */
-        .left-nav { width: 220px; flex-shrink: 0; background: #1e1b4b;
-                    display: flex; flex-direction: column; padding: 24px 14px;
-                    gap: 6px; position: sticky; top: 0; height: calc(100vh - 62px); }
-        .left-nav .nav-section { font-size: 10px; font-weight: 700; color: #6366f1;
-                                  text-transform: uppercase; letter-spacing: 0.1em;
-                                  padding: 6px 12px; margin-top: 8px; }
-        .left-nav a { display: flex; align-items: center; gap: 10px; padding: 11px 14px;
-                      border-radius: 10px; text-decoration: none; font-size: 13px;
-                      font-weight: 500; color: #a5b4fc; transition: all 0.2s ease; }
-        .left-nav a:hover { background: rgba(99,102,241,0.15); color: white; }
-        .left-nav a.active { background: #4f46e5; color: white; }
-        .left-nav a.active .nav-icon { color: white; }
-        .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
-        .nav-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08);
-                       margin: 10px 0; }
-
-        /* ── Right Content Area ── */
-        .content-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-
-        /* ── Tab Bar ── */
-        .tab-bar { background: white; border-bottom: 1px solid #e5e7eb;
-                   display: flex; overflow-x: auto; white-space: nowrap;
-                   box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-        .tab-step { display: flex; align-items: center; gap: 8px; padding: 14px 26px;
-                    border-bottom: 3px solid transparent; color: #6b7280;
-                    font-size: 14px; font-weight: 500; text-decoration: none;
-                    transition: all 0.2s ease; }
-        .tab-step:hover { background: #f3f4f6; }
-        .tab-step.active { border-bottom: 3px solid #4f46e5; color: #4f46e5; }
-        .tab-step.done   { color: #16a34a; }
-        .step-num { width: 26px; height: 26px; border-radius: 50%; background: #e5e7eb;
-                    display: flex; align-items: center; justify-content: center;
-                    font-size: 12px; font-weight: 600; }
-        .tab-step.active .step-num { background: #4f46e5; color: white; }
-        .tab-step.done   .step-num { background: #16a34a; color: white; }
-
-        /* ── Page Wrapper (progress sidebar + form) ── */
-        .page-wrapper { display: flex; gap: 24px; max-width: 980px;
-                        margin: 0 auto; padding: 36px 24px; width: 100%; }
-
-        /* ── Progress Sidebar ── */
-        .prog-sidebar { width: 220px; flex-shrink: 0; }
-        .sidebar-card { background: white; border-radius: 18px; border: 1px solid #e5e7eb;
-                        overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-                        position: sticky; top: 24px; }
-        .sidebar-header { background: linear-gradient(135deg, #4f46e5, #6366f1);
-                          padding: 20px; color: white; }
-        .sidebar-header h6 { font-size: 13px; font-weight: 700; margin: 0 0 4px; }
-        .sidebar-header p  { font-size: 11px; margin: 0; opacity: 0.8; }
-        .sidebar-step { display: flex; align-items: center; gap: 12px; padding: 13px 18px;
-                        border-bottom: 1px solid #f3f4f6; text-decoration: none;
-                        transition: background 0.15s; }
-        .sidebar-step:last-child { border-bottom: none; }
-        .sidebar-step.active { background: #eff6ff; }
-        .sidebar-step.done   { background: #f0fdf4; }
-        .sb-num { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
-                  display: flex; align-items: center; justify-content: center;
-                  font-size: 12px; font-weight: 700; background: #e5e7eb; color: #6b7280; }
-        .sidebar-step.active .sb-num { background: #4f46e5; color: white; }
-        .sidebar-step.done   .sb-num { background: #16a34a; color: white; }
-        .sb-label { font-size: 13px; font-weight: 600; color: #374151; }
-        .sb-desc  { font-size: 11px; color: #9ca3af; }
-        .sidebar-step.active .sb-label { color: #4f46e5; }
-        .sidebar-step.done   .sb-label { color: #16a34a; }
-        .sb-check { margin-left: auto; color: #16a34a; }
-
-        /* ── Main Content ── */
-        .main-content { flex: 1; min-width: 0; }
-        .section-card { background: white; border-radius: 18px; border: 1px solid #e5e7eb;
-                        padding: 30px; margin-bottom: 24px;
-                        box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-                        transition: transform 0.2s ease; }
-        .section-card:hover { transform: translateY(-2px); }
-        .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase;
-                         letter-spacing: 0.08em; color: #9ca3af; margin-bottom: 18px; }
-        .form-control, .form-select { border: 1px solid #e5e7eb; border-radius: 12px;
-                                      padding: 11px 14px; font-size: 14px;
-                                      background: #f9fafb; transition: all 0.2s ease; }
-        .form-control:focus, .form-select:focus { border-color: #4f46e5;
-                                                   box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
-                                                   background: white; }
-        .field-label { font-size: 12px; font-weight: 600; color: #6b7280;
-                       margin-bottom: 6px; display: block; }
-        .btn-primary { background: linear-gradient(135deg, #4f46e5, #6366f1);
-                       border: none; border-radius: 12px; font-weight: 600;
-                       transition: all 0.2s ease; }
-        .btn-primary:hover { transform: translateY(-1px);
-                             box-shadow: 0 6px 14px rgba(79,70,229,0.3); }
-
-        footer { background: #111827; color: #9ca3af; }
-    </style>
+    <link th:href="@{/css/common.css}" rel="stylesheet"/>
 </head>
 <body>
 
@@ -124,6 +18,15 @@
 
     <!-- ── Left Navigation Sidebar ───────────────────────────────────── -->
     <nav class="left-nav">
+
+        <!-- Add this in create-policy.html, health.html, etc. -->
+        <div th:if="${error}" class="alert alert-danger" role="alert">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" role="alert">
+            <span th:text="${success}"></span>
+        </div>
 
         <span class="nav-section">Main Menu</span>
 
@@ -206,6 +109,15 @@
 
             <!-- Form -->
             <div class="main-content">
+
+                <!-- Flash Messages -->
+                <div th:if="${error}" class="alert alert-danger" role="alert">
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <div th:if="${success}" class="alert alert-success" role="alert">
+                    <span th:text="${success}"></span>
+                </div>
 
                 <div class="mb-4">
                     <h5 class="fw-semibold mb-1">Customer Details</h5>

@@ -1,40 +1,58 @@
 package com.example.policyportal.Controller;
 
 import com.example.policyportal.Models.*;
+import com.example.policyportal.Service.CustomerService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class ViewController {
 
+    @Autowired
+    private CustomerService customerService;
+
     @GetMapping("/create-policy")
-    public String showCreatePolicyForm(Model model) {
-        model.addAttribute("customer", new Customer());
-        return "create-policy";           // → templates/create-policy.html
+    public String showCreatePolicyForm(
+            @RequestParam(required = false) Long id,
+            Model model) {
+
+        if (id != null) {
+            // Existing customer flow
+            Customer customer = customerService.getById(id); // fetch from DB
+            model.addAttribute("customer", customer);
+        } else {
+            // New customer flow
+            model.addAttribute("customer", new Customer());
+        }
+
+        return "create-policy";
     }
 
-    @GetMapping("/health")
-    public String showHealth(Model model) {
-        model.addAttribute("health", new Health());
+    @GetMapping("/health/{id}")
+    public String healthPage(@PathVariable Long id, Model model) {
+        model.addAttribute("customerId", id);
         return "health";
     }
 
-    @GetMapping("/kyc")
-    public String showKyc(Model model) {
-        model.addAttribute("kyc", new Kyc());
+    @GetMapping("/kyc/{id}")
+    public String kycPage(@PathVariable Long id, Model model) {
+        model.addAttribute("customerId", id);
         return "kyc";
     }
 
-    @GetMapping("/proposal")
-    public String showProposal(Model model) {
-        model.addAttribute("proposal", new Proposal());
+    @GetMapping("/proposal/{id}")
+    public String proposalPage(@PathVariable Long id, Model model) {
+        model.addAttribute("customerId", id);
         return "proposal";
     }
 
-    @GetMapping("/payment")
-    public String showPayment(Model model) {
-        model.addAttribute("payment", new Payment());
+    @GetMapping("/payment/{id}")
+    public String paymentPage(@PathVariable Long id, Model model) {
+        model.addAttribute("customerId", id);
         return "payment";
     }
 
