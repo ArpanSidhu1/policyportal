@@ -82,20 +82,17 @@
                     <p class="text-muted small mb-0">Step 2 of 5 — Enter the customer's health information</p>
                 </div>
                 <form th:action="@{/health/{id}(id=${customerId})}" th:object="${health}" method="post">
+                    <input type="hidden" th:field="*{id}" />
                     <div class="section-card">
                         <div class="section-title">Physical Measurements</div>
                         <div class="row g-4">
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <label class="field-label">Height (cm)</label>
                                 <input type="number" class="form-control" th:field="*{height}" placeholder="170" required/>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <label class="field-label">Weight (kg)</label>
                                 <input type="number" class="form-control" th:field="*{weight}" placeholder="70" required/>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="field-label">Customer ID</label>
-                                <input type="number" class="form-control" th:field="*{customerId}" placeholder="101" required/>
                             </div>
                         </div>
                     </div>
