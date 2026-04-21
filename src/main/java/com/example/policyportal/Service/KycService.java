@@ -5,6 +5,8 @@ import com.example.policyportal.Repository.kycRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class KycService {
 
@@ -12,10 +14,28 @@ public class KycService {
     private kycRepo kycRepo;
 
     public Kyc save(Kyc kyc) {
-        return kycRepo.saveAndFlush(kyc);
+
+        // Check if KYC record already exists for this customer
+        Optional<Kyc> existingKyc = kycRepo.findByCustomerId(kyc.getCustomerId());
+        if (existingKyc.isPresent()) {
+            // Update existing record
+            Kyc existing = existingKyc.get();
+            existing.setDocType(kyc.getDocType());
+            existing.setDocNo(kyc.getDocNo());
+            Kyc saved = kycRepo.save(existing);
+            return saved;
+        } else {
+            kyc.setId(null);
+            Kyc saved = kycRepo.save(kyc);
+            return saved;
+        }
     }
 
     public Kyc getById(Long id) {
         return kycRepo.findById(id).orElse(null);
+    }
+
+    public Optional<Kyc> findByCustomerId(Long customerId) {
+        return kycRepo.findByCustomerId(customerId);
     }
 }

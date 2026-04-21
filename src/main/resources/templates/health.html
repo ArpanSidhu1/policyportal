@@ -82,7 +82,6 @@
                     <p class="text-muted small mb-0">Step 2 of 5 — Enter the customer's health information</p>
                 </div>
                 <form th:action="@{/health/{id}(id=${customerId})}" th:object="${health}" method="post">
-                    <input type="hidden" th:field="*{id}" />
                     <div class="section-card">
                         <div class="section-title">Physical Measurements</div>
                         <div class="row g-4">

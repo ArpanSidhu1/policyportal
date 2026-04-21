@@ -5,6 +5,8 @@ import com.example.policyportal.Repository.custRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CustomerService {
 
@@ -17,6 +19,10 @@ public class CustomerService {
 
     public Customer getById(Long id) {
         return custRepo.findById(id).orElse(null);
+    }
+
+    public List<Customer> getAll() {
+        return custRepo.findAll();
     }
 
 }

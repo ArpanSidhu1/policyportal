@@ -37,6 +37,9 @@ public class PolicyController {
     @Autowired
     private PaymentService paymentService;
 
+    @Autowired
+    private PolicySessionService policySessionService;
+
     @RequestMapping("get-policy-list")
     public ResponseEntity<Map<Integer, String>> getPolicyList() {
         Map<Integer, String> map = new LinkedHashMap<>();
@@ -55,6 +58,7 @@ public class PolicyController {
             RedirectAttributes ra) {
         try {
             Customer saved = customerService.save(customer);
+            policySessionService.createNewSession(saved.getId());
             ra.addFlashAttribute("success", "Customer saved successfully!");
             return "redirect:/health/" + saved.getId();
         } catch (Exception e) {
@@ -130,7 +134,7 @@ public class PolicyController {
             payment.setCustomerId(id);
             Payment saved = paymentService.save(payment);
             ra.addFlashAttribute("success", "Payment processed successfully!");
-            return "redirect:/"; // Redirect to dashboard or success page
+            return "redirect:/policies";
         } catch (Exception e) {
             logger.error("Failed to process payment: {}", e.getMessage(), e);
             ra.addFlashAttribute("error", "Failed to process payment: " + e.getMessage());

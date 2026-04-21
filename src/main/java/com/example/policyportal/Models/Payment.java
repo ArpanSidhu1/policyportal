@@ -19,9 +19,6 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "proposal_id", nullable = false)
-    private Long proposalId;
-
     @Column(name = "customer_id", nullable = false)
     private Long customerId;
 
@@ -67,6 +64,5 @@ public class Payment {
 
     private String generateTransactionId() {
         return "TXN-" + UUID.randomUUID().toString().replace("-", "").toUpperCase().substring(0, 16);
-        // Output example → TXN-3F9A1B2C4D5E6F7A
     }
 }
