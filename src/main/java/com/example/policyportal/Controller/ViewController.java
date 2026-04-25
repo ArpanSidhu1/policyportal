@@ -32,15 +32,22 @@ public class ViewController {
     @Autowired
     private PolicySessionService policySessionService;
 
-    @GetMapping("/create-policy")
+    @GetMapping({"/create-policy", "/create-policy/{id}"})
     public String showCreatePolicyForm(
-            @RequestParam(name = "id", required = false) Long id,
+            @PathVariable(name = "id", required = false) Long pathId,
+            @RequestParam(name = "id", required = false) Long queryId,
             @RequestParam(required = false) String mode,
             Model model) {
+        
+        // Use path parameter if available, otherwise use query parameter
+        Long id = pathId != null ? pathId : queryId;
 
         if (id != null) {
             // Existing customer flow
             Customer customer = customerService.getById(id); // fetch from DB
+            System.out.println("DEBUG: Retrieved customer with ID: " + id);
+            System.out.println("DEBUG: Customer object: " + customer);
+            System.out.println("DEBUG: Customer ID from object: " + (customer != null ? customer.getId() : "customer is null"));
             String policyStatus = policySessionService.getPolicyStatus(id);
             model.addAttribute("customer", customer);
             model.addAttribute("policyStatus",policyStatus);

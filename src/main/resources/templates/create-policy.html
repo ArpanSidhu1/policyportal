@@ -58,14 +58,14 @@
         <!-- Tab Bar -->
         <div class="tab-bar px-3">
             <!-- Customer Step - Always accessible -->
-            <a class="tab-step active" th:href="${customer.id != null ? '/create-policy?id=' + customer.id : '/create-policy'}">
+            <a class="tab-step active" th:href="${isView ? '/create-policy/' + customer.id + '?mode=view' : (customer.id != null ? '/create-policy?id=' + customer.id : '/create-policy')}">
                 <div class="step-num">1</div> Customer
             </a>
             
             <!-- Health Step - Accessible if CUSTOMER completed or higher -->
             <a th:if="${policyStatus == 'CUSTOMER' or policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                class="tab-step" 
-               th:href="${customer.id != null ? '/health/' + customer.id : '/health'}"
+               th:href="${isView ? '/health/' + customer.id + '?mode=view' : (customer.id != null ? '/health/' + customer.id : '/health')}"
                th:classappend="${policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                 <div class="step-num">2</div> Health
             </a>
@@ -78,7 +78,7 @@
             <!-- KYC Step - Accessible if HEALTH completed or higher -->
             <a th:if="${policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                class="tab-step" 
-               th:href="${customer.id != null ? '/kyc/' + customer.id : '/kyc'}"
+               th:href="${isView ? '/kyc/' + customer.id + '?mode=view' : (customer.id != null ? '/kyc/' + customer.id : '/kyc')}"
                th:classappend="${policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                 <div class="step-num">3</div> KYC
             </a>
@@ -91,7 +91,7 @@
             <!-- Proposal Step - Accessible if KYC completed or higher -->
             <a th:if="${policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                class="tab-step" 
-               th:href="${customer.id != null ? '/proposal/' + customer.id : '/proposal'}"
+               th:href="${isView ? '/proposal/' + customer.id + '?mode=view' : (customer.id != null ? '/proposal/' + customer.id : '/proposal')}"
                th:classappend="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                 <div class="step-num">4</div> Proposal
             </a>
@@ -104,7 +104,7 @@
             <!-- Payment Step - Accessible if PROPOSAL completed or higher -->
             <a th:if="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                class="tab-step" 
-               th:href="${customer.id != null ? '/payment/' + customer.id : '/payment'}"
+               th:href="${isView ? '/payment/' + customer.id + '?mode=view' : (customer.id != null ? '/payment/' + customer.id : '/payment')}"
                th:classappend="${policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                 <div class="step-num">5</div> Payment
             </a>
@@ -126,7 +126,7 @@
                         <p>Complete all 5 steps</p>
                     </div>
                     <!-- Customer Step - Always accessible -->
-                    <a class="sidebar-step active" th:href="${customer.id != null ? '/create-policy?id=' + customer.id : '/create-policy'}">
+                    <a class="sidebar-step active" th:href="${isView ? '/create-policy/' + customer.id + '?mode=view' : (customer.id != null ? '/create-policy?id=' + customer.id : '/create-policy')}">
                         <div class="sb-num">1</div>
                         <div><div class="sb-label">Customer</div><div class="sb-desc">Personal details</div></div>
                     </a>
@@ -134,7 +134,7 @@
                     <!-- Health Step - Accessible if CUSTOMER completed or higher -->
                     <a th:if="${policyStatus == 'CUSTOMER' or policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                        class="sidebar-step" 
-                       th:href="${customer.id != null ? '/health/' + customer.id : '/health'}"
+                       th:href="${isView ? '/health/' + customer.id + '?mode=view' : (customer.id != null ? '/health/' + customer.id : '/health')}"
                        th:classappend="${policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                         <div class="sb-num">2</div>
                         <div><div class="sb-label">Health</div><div class="sb-desc">BMI &amp; habits</div></div>
@@ -150,7 +150,7 @@
                     <!-- KYC Step - Accessible if HEALTH completed or higher -->
                     <a th:if="${policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                        class="sidebar-step" 
-                       th:href="${customer.id != null ? '/kyc/' + customer.id : '/kyc'}"
+                       th:href="${isView ? '/kyc/' + customer.id + '?mode=view' : (customer.id != null ? '/kyc/' + customer.id : '/kyc')}"
                        th:classappend="${policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                         <div class="sb-num">3</div>
                         <div><div class="sb-label">KYC</div><div class="sb-desc">Identity proof</div></div>
@@ -166,7 +166,7 @@
                     <!-- Proposal Step - Accessible if KYC completed or higher -->
                     <a th:if="${policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                        class="sidebar-step" 
-                       th:href="${customer.id != null ? '/proposal/' + customer.id : '/proposal'}"
+                       th:href="${isView ? '/proposal/' + customer.id + '?mode=view' : (customer.id != null ? '/proposal/' + customer.id : '/proposal')}"
                        th:classappend="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                         <div class="sb-num">4</div>
                         <div><div class="sb-label">Proposal</div><div class="sb-desc">Policy &amp; coverage</div></div>
@@ -182,7 +182,7 @@
                     <!-- Payment Step - Accessible if PROPOSAL completed or higher -->
                     <a th:if="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
                        class="sidebar-step" 
-                       th:href="${customer.id != null ? '/payment/' + customer.id : '/payment'}"
+                       th:href="${isView ? '/payment/' + customer.id + '?mode=view' : (customer.id != null ? '/payment/' + customer.id : '/payment')}"
                        th:classappend="${policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
                         <div class="sb-num">5</div>
                         <div><div class="sb-label">Payment</div><div class="sb-desc">UPI / Card</div></div>
@@ -214,22 +214,28 @@
                     <p class="text-muted small mb-0">Step 1 of 5 — Fill in the customer's personal information</p>
                 </div>
 
+                <!-- Add disabled attribute for view mode -->
+                <div th:if="${isView}" class="alert alert-info mb-3">
+                    <i class="bi bi-info-circle me-2"></i>You are in view mode - form fields are disabled
+                </div>
+
                 <form th:action="@{/create-policy}" th:object="${customer}" method="post">
+                    <input type="hidden" th:field="*{id}" th:if="${customer.id != null}"/>
 
                     <div class="section-card">
                         <div class="section-title">Personal Information</div>
                         <div class="row g-4">
                             <div class="col-md-5">
                                 <label class="field-label">Full Name</label>
-                                <input type="text" class="form-control" th:field="*{name}" placeholder="Name" required/>
+                                <input type="text" class="form-control" th:field="*{name}" placeholder="Name" required th:disabled="${isView}"/>
                             </div>
                             <div class="col-md-3">
                                 <label class="field-label">Date of Birth</label>
-                                <input type="date" class="form-control" th:field="*{dob}" required/>
+                                <input type="date" class="form-control" th:field="*{dob}" required th:disabled="${isView}"/>
                             </div>
                             <div class="col-md-4">
                                 <label class="field-label">Gender</label>
-                                <select class="form-select" name="gender" required>
+                                <select class="form-select" name="gender" required th:disabled="${isView}">
                                     <option value="">-- Select --</option>
                                     <option value="MALE"   th:selected="${customer.gender?.name() == 'MALE'}">Male</option>
                                     <option value="FEMALE" th:selected="${customer.gender?.name() == 'FEMALE'}">Female</option>
@@ -244,23 +250,33 @@
                         <div class="row g-4">
                             <div class="col-md-6">
                                 <label class="field-label">Mobile Number</label>
-                                <input type="text" class="form-control" th:field="*{mobile}" placeholder="1111111111" maxlength="10" required/>
+                                <input type="text" class="form-control" th:field="*{mobile}" placeholder="1111111111" maxlength="10" required th:disabled="${isView}"/>
                             </div>
                             <div class="col-md-6">
                                 <label class="field-label">Email Address</label>
-                                <input type="email" class="form-control" th:field="*{email}" placeholder="your@gmail.com" required/>
+                                <input type="email" class="form-control" th:field="*{email}" placeholder="your@gmail.com" required th:disabled="${isView}"/>
                             </div>
                             <div class="col-md-12">
                                 <label class="field-label">Address</label>
-                                <input type="text" class="form-control" th:field="*{address}" placeholder="123, Delhi" required/>
+                                <input type="text" class="form-control" th:field="*{address}" placeholder="123, Delhi" required th:disabled="${isView}"/>
                             </div>
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-end px-1">
-                        <button type="submit" class="btn btn-primary px-5 py-2">
+                    <div class="d-flex justify-content-between px-1">
+                        <!-- Save button ONLY when NOT in view mode -->
+                        <button type="submit" 
+                                class="btn btn-primary px-5 py-2" 
+                                th:if="${isView == null or !isView}">
                             Save &amp; Next &rarr;
                         </button>
+                        
+                        <!-- View Next button when in view mode -->
+                        <a th:if="${isView != null and isView}"
+                           th:href="@{/health/{id}(id=${customer.id}, mode='view')}"
+                           class="btn btn-primary px-5 py-2">
+                            Next &rarr;
+                        </a>
                     </div>
 
                 </form>

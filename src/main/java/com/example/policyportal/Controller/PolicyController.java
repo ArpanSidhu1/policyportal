@@ -40,8 +40,11 @@ public class PolicyController {
             @ModelAttribute("customer") Customer customer,
             RedirectAttributes ra) {
         try {
-            Customer saved = customerService.save(customer);
-            policySessionService.createNewSession(saved.getId());
+            boolean isNewRecord = customerService.save(customer);
+            Customer saved = customerService.getById(customer.getId());
+            if (isNewRecord) {
+                policySessionService.createNewSession(saved.getId());
+            }
             ra.addFlashAttribute("success", "Customer saved successfully!");
             return "redirect:/health/" + saved.getId();
         } catch (Exception e) {
