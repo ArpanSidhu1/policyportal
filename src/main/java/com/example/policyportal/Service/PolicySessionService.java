@@ -55,14 +55,12 @@ public class PolicySessionService {
         policySessionRepository.deleteByCustomerId(customerId);
     }
 
-    public PolicySession updatePolicyStatus(Long customerId, PolicyStatus newStatus) {
+    public void updatePolicyStatus(Long customerId, PolicyStatus newStatus) {
         Optional<PolicySession> sessionOpt = policySessionRepository.findByCustomerId(customerId);
-        if (sessionOpt.isPresent()) {
-            PolicySession session = sessionOpt.get();
+        sessionOpt.ifPresent(session -> {
             session.moveToStage(newStatus);
-            return policySessionRepository.save(session);
-        }
-        return null;
+            policySessionRepository.save(session);
+        });
     }
 
     public PolicySession advanceToNextStage(Long customerId) {
@@ -103,6 +101,12 @@ public class PolicySessionService {
     public PolicySession getOrCreateSession(Long customerId) {
         Optional<PolicySession> existingSession = findByCustomerId(customerId);
         return existingSession.orElse(createNewSession(customerId));
+    }
+
+    public String getPolicyStatus(Long customerId) {
+        Optional<PolicySession> sessionOpt = findByCustomerId(customerId);
+        return sessionOpt.map(session -> session.getPolicyStatus().name())
+                        .orElse("NO_POLICY");
     }
 
 }

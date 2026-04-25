@@ -14,7 +14,7 @@ public class ProposalService {
     @Autowired
     private proposalRepo proposalRepo;
 
-    public Proposal save(Proposal proposal) {
+    public boolean save(Proposal proposal) {
         // Check if proposal record already exists for this customer
         Optional<Proposal> existingProposal = proposalRepo.findByCustomerId(proposal.getCustomerId());
         if (existingProposal.isPresent()) {
@@ -27,12 +27,11 @@ public class ProposalService {
             existing.setTenure(proposal.getTenure());
             existing.setStatus(proposal.getStatus());
             Proposal saved = proposalRepo.save(existing);
-            return saved;
+            return false;
         } else {
-            // Ensure ID is null for new record to let database auto-generate
             proposal.setId(null);
             Proposal saved = proposalRepo.save(proposal);
-            return saved;
+            return true;
         }
     }
 

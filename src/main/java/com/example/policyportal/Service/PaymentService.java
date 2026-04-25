@@ -13,20 +13,18 @@ public class PaymentService {
     @Autowired
     private paymentRepo paymentRepo;
 
-    public Payment save(Payment payment) {
-        // Check if payment record already exists for this customer
+    public Boolean save(Payment payment) {
         Optional<Payment> existingPayment = paymentRepo.findByCustomerId(payment.getCustomerId());
         if (existingPayment.isPresent()) {
-            // Update existing record
             Payment existing = existingPayment.get();
             existing.setPaymentMode(payment.getPaymentMode());
             existing.setTransactionId(payment.getTransactionId());
             existing.setPaymentStatus(payment.getPaymentStatus());
             existing.setPaidAt(payment.getPaidAt());
-            return paymentRepo.save(existing);
+            return false;
         } else {
             payment.setId(null);
-            return paymentRepo.save(payment);
+           return true;
         }
     }
 

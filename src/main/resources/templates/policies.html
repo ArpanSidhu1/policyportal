@@ -4,10 +4,12 @@
     <title>Policy Portal</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
-    <link th:href="@{/css/common.css}" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+
     <style>
         body {
             background: #f4f6f9;
+            font-size: 14px;
         }
 
         .app-shell {
@@ -15,11 +17,11 @@
             min-height: 100vh;
         }
 
-        /* Sidebar */
+        /* SIDEBAR */
         .left-nav {
             width: 240px;
             background: #111827;
-            color: #fff;
+            color: white;
             padding: 20px;
         }
 
@@ -35,135 +37,164 @@
         .left-nav a:hover,
         .left-nav a.active {
             background: #1f2937;
-            color: #fff;
+            color: white;
         }
 
         .nav-section {
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
+            color: #6b7280;
             margin-top: 15px;
             margin-bottom: 8px;
-            color: #6b7280;
         }
 
-        /* Content */
+        /* CONTENT */
         .content-area {
             flex: 1;
-            padding: 20px;
+            padding: 25px;
         }
 
-        .card-modern {
-            border: none;
+        /* CARDS */
+        .stat-card {
+            background: white;
             border-radius: 14px;
+            padding: 18px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            transition: 0.3s;
+            transition: 0.2s;
         }
 
-        .card-modern:hover {
+        .stat-card:hover {
             transform: translateY(-3px);
         }
 
         .stat-number {
-            font-size: 28px;
+            font-size: 22px;
             font-weight: 700;
         }
 
-        .badge-status {
-            padding: 6px 12px;
-            border-radius: 20px;
+        .stat-label {
             font-size: 12px;
+            color: #6b7280;
         }
 
-        .search-box input {
-            border-radius: 25px;
-            padding-left: 40px;
+        /* TABLE */
+        .policy-table {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .policy-table th {
+            background: #f9fafb;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+        }
+
+        .policy-table td {
+            vertical-align: middle;
+        }
+
+        .policy-row:hover {
+            background: #f9fafb;
+        }
+
+        /* BADGE */
+        .status-badge {
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* SEARCH */
+        .search-box {
+            position: relative;
         }
 
         .search-box i {
             position: absolute;
-            top: 10px;
-            left: 15px;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
             color: #999;
         }
-        
+
+        .search-box input {
+            padding-left: 35px;
+            border-radius: 20px;
+        }
+
+        /* AVATAR */
         .customer-avatar {
-            width: 32px;
-            height: 32px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background: #007bff;
+            background: #4f46e5;
             color: white;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
             font-weight: 600;
-            margin-right: 8px;
+            font-size: 13px;
         }
 
-        .table-modern {
-            border-radius: 12px;
-            overflow: hidden;
+        /* ACTION BUTTONS */
+        .action-btn {
+            border-radius: 8px;
+            padding: 5px 8px;
         }
 
-        .table-modern thead {
-            background: #f8f9fa;
-        }
     </style>
 </head>
 
 <body>
 
-<!-- ── Navbar ─────────────────────────────────────────────────────────── -->
+<!-- NAVBAR -->
 <nav class="navbar navbar-dark bg-dark px-4 py-3">
-    <a class="navbar-brand fw-semibold fs-5" href="#">Policy<span>Portal</span></a>
+    <span class="navbar-brand fw-semibold">
+        <i class="bi bi-shield-check me-2"></i>PolicyPortal
+    </span>
     <span class="text-muted small">Policy Listing</span>
 </nav>
 
-<!-- ── App Shell ──────────────────────────────────────────────────────── -->
 <div class="app-shell">
 
-    <!-- ── Left Navigation Sidebar ───────────────────────────────────── -->
+    <!-- SIDEBAR -->
     <nav class="left-nav">
-        <span class="nav-section">Main Menu</span>
+        <span class="nav-section">Main</span>
 
         <a th:href="@{/create-policy}">
-            <span class="nav-icon">&#43;</span> Create Policy
+            ➕ Create Policy
         </a>
 
         <a th:href="@{/policies}" class="active">
-            <span class="nav-icon">&#9776;</span> Policy Listing
+            📋 Policy Listing
         </a>
 
-        <hr class="nav-divider"/>
+        <hr>
 
         <span class="nav-section">Account</span>
 
         <a th:href="@{/}">
-            <span class="nav-icon">&#8962;</span> Dashboard
+            🏠 Dashboard
         </a>
 
         <a th:href="@{/customers}">
-            <span class="nav-icon">&#128100;</span> Customers
+            👤 Customers
         </a>
     </nav>
 
-    <!-- ── Right Content Area ────────────────────────────────────────── -->
+    <!-- CONTENT -->
     <div class="content-area">
-        <!-- ── Tab Bar (simplified for listing page) ───────────────────── -->
-        <div class="tab-bar px-3">
-            <a class="tab-step active">
-                <div class="step-num">1</div> Policy Listing
-            </a>
-        </div>
-
-        <!-- ── Page Wrapper ─────────────────────────────────────────────── -->
-        <div class="page-wrapper">
 
         <!-- HEADER -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h3 class="fw-bold">Policy Listing</h3>
-                <p class="text-muted mb-0">Manage all customer policies</p>
+                <h4 class="fw-bold mb-1">Policy Listings</h4>
+                <small class="text-muted">Manage all policies</small>
             </div>
 
             <a href="/create-policy" class="btn btn-primary">
@@ -174,134 +205,114 @@
         <!-- STATS -->
         <div class="row g-3 mb-4">
             <div class="col-md-3">
-                <div class="card card-modern p-3">
-                    <div class="stat-number text-primary" th:text="${totalPolicies != null ? totalPolicies : '0'}">0</div>
-                    <small class="text-muted">Total Policies</small>
+                <div class="stat-card">
+                    <div class="stat-number text-primary" th:text="${totalPolicies}">0</div>
+                    <div class="stat-label">Total</div>
                 </div>
             </div>
 
             <div class="col-md-3">
-                <div class="card card-modern p-3">
-                    <div class="stat-number text-success" th:text="${activePolicies != null ? activePolicies : '0'}">0</div>
-                    <small class="text-muted">Active</small>
+                <div class="stat-card">
+                    <div class="stat-number text-success" th:text="${activePolicies}">0</div>
+                    <div class="stat-label">Active</div>
                 </div>
             </div>
 
             <div class="col-md-3">
-                <div class="card card-modern p-3">
-                    <div class="stat-number text-warning" th:text="${pendingPolicies != null ? pendingPolicies : '0'}">0</div>
-                    <small class="text-muted">Pending</small>
+                <div class="stat-card">
+                    <div class="stat-number text-warning" th:text="${pendingPolicies}">0</div>
+                    <div class="stat-label">Pending</div>
                 </div>
             </div>
 
             <div class="col-md-3">
-                <div class="card card-modern p-3">
-                    <div class="stat-number text-info" th:text="${monthlyPolicies != null ? monthlyPolicies : '0'}">0</div>
-                    <small class="text-muted">This Month</small>
+                <div class="stat-card">
+                    <div class="stat-number text-info" th:text="${monthlyPolicies}">0</div>
+                    <div class="stat-label">This Month</div>
                 </div>
             </div>
         </div>
 
         <!-- FILTER -->
-        <div class="card card-modern p-3 mb-4">
+        <div class="bg-white p-3 rounded shadow-sm mb-4">
             <div class="row g-3">
-                <div class="col-md-4 position-relative search-box">
+                <div class="col-md-4 search-box">
                     <i class="bi bi-search"></i>
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search policies...">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search...">
                 </div>
 
                 <div class="col-md-2">
-                    <select class="form-select" id="statusFilter">
-                        <option value="">All Status</option>
+                    <select id="statusFilter" class="form-select">
+                        <option value="">All</option>
                         <option value="active">Active</option>
                         <option value="pending">Pending</option>
                     </select>
-                </div>
-
-                <div class="col-md-2">
-                    <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
-                        Clear
-                    </button>
                 </div>
             </div>
         </div>
 
         <!-- TABLE -->
-        <div class="card card-modern table-modern">
+        <div class="policy-table">
             <table class="table table-hover mb-0">
                 <thead>
                 <tr>
                     <th>Policy</th>
                     <th>Customer</th>
-                    <th>Email</th>
                     <th>Status</th>
                     <th>Date</th>
                     <th class="text-center">Actions</th>
                 </tr>
                 </thead>
 
-                <tbody id="policyTableBody">
-                    <tr th:if="${customers == null or customers.empty}" class="text-center">
-                        <td colspan="6">
-                            <div class="py-4">
-                                <i class="bi bi-inbox fs-1 text-muted mb-3"></i>
-                                <h5>No customers found</h5>
-                                <p class="text-muted">No customer data available</p>
-                                <a href="/create-policy" class="btn btn-primary mt-2">
-                                    <i class="bi bi-plus-circle me-2"></i>Create New Policy
-                                </a>
+                <tbody>
+                <tr th:each="customer : ${customers}" class="policy-row"
+                    th:data-status="${customer.id % 2 == 0 ? 'active' : 'pending'}">
+
+                    <td><strong th:text="'POL-' + ${customer.id}">POL-001</strong></td>
+
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="customer-avatar"
+                                 th:text="${#strings.substring(customer.name,0,1)}">A</div>
+                            <div>
+                                <div class="fw-semibold" th:text="${customer.name}">Name</div>
+                                <small class="text-muted" th:text="${customer.email}">email</small>
                             </div>
-                        </td>
-                    </tr>
-                    <tr th:each="customer, iterStat : ${customers}" 
-                        class="policy-row"
-                        th:data-status="${customer.id != null and customer.id % 2 == 0 ? 'active' : 'pending'}">
-                        
-                        <td><strong th:text="'POL-2024-' + ${iterStat.count}">POL-2024-001</strong></td>
-                        <td>
-                            <div class="d-flex align-items-center">
-                                <div th:with="customerName=${customer.name != null ? customer.name : 'Customer'}, 
-                                         initials=${customerName != null and customerName.length() > 0 ? #strings.substring(customerName, 0, 1) + (customerName.contains(' ') ? #strings.substring(customerName, customerName.lastIndexOf(' ') + 1, customerName.lastIndexOf(' ') + 2) : '') : 'CU'}" 
-                                     class="customer-avatar" 
-                                     th:text="${#strings.toUpperCase(initials)}">JD</div>
-                                <div th:text="${customer.name != null ? customer.name : 'Unknown Customer'}">John Doe</div>
-                            </div>
-                        </td>
-                        <td th:text="${customer.email}">john.doe@email.com</td>
-                        <td>
-                            <span th:if="${customer.id != null and customer.id % 2 == 0}" 
-                                  class="badge bg-success badge-status">Active</span>
-                            <span th:unless="${customer.id != null and customer.id % 2 == 0}" 
-                                  class="badge bg-warning text-dark badge-status">Pending</span>
-                        </td>
-                        <td th:text="${customer.createdAt != null ? #temporals.format(customer.createdAt, 'dd MMM yyyy') : 'N/A'}">Jan 15, 2024</td>
-                        <td class="text-center">
-                            <button class="btn btn-sm btn-outline-primary" 
-                                    th:onclick="'viewPolicy(' + ${customer.id} + ')'" 
-                                    title="View">
-                                <i class="bi bi-eye"></i>
-                            </button>
-                            <button class="btn btn-sm btn-outline-secondary" 
-                                    th:onclick="'editPolicy(' + ${customer.id} + ')'" 
-                                    title="Edit">
-                                <i class="bi bi-pencil"></i>
-                            </button>
-                            <button class="btn btn-sm btn-outline-danger" 
-                                    th:onclick="'deletePolicy(' + ${customer.id} + ')'" 
-                                    title="Delete">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span th:if="${customer.id % 2 == 0}"
+                              class="status-badge bg-success text-white">Active</span>
+                        <span th:unless="${customer.id % 2 == 0}"
+                              class="status-badge bg-warning text-dark">Pending</span>
+                    </td>
+
+                    <td th:text="${#temporals.format(customer.createdAt, 'dd MMM yyyy')}"></td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-outline-primary action-btn"
+                                th:onclick="'window.location.href=\'/create-policy/' + ${customer.id} + '?mode=view\''">
+                            <i class="bi bi-eye"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-secondary action-btn"
+                                th:onclick="'window.location.href=\'/create-policy/' + ${customer.id} + '?mode=edit\''">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <a class="btn btn-sm btn-outline-danger action-btn"
+                           th:href="@{'/delete-policy/' + ${customer.id}}"
+                           onclick="return confirm('Are you sure you want to delete this policy?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
                 </tbody>
             </table>
         </div>
 
     </div>
-    </div>
 </div>
 
-<!-- JS -->
 <script>
     function filterPolicies() {
         const search = document.getElementById("searchInput").value.toLowerCase();
@@ -311,36 +322,14 @@
             const text = row.innerText.toLowerCase();
             const rowStatus = row.dataset.status;
 
-            if ((text.includes(search)) && (!status || rowStatus === status)) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
+            row.style.display =
+                (text.includes(search) && (!status || rowStatus === status))
+                    ? "" : "none";
         });
     }
 
     document.getElementById("searchInput").addEventListener("input", filterPolicies);
     document.getElementById("statusFilter").addEventListener("change", filterPolicies);
-
-    function clearFilters() {
-        document.getElementById("searchInput").value = "";
-        document.getElementById("statusFilter").value = "";
-        filterPolicies();
-    }
-
-    function viewPolicy(id) {
-        window.location.href = `/policy/${id}`;
-    }
-
-    function editPolicy(id) {
-        window.location.href = `/policy/${id}/edit`;
-    }
-
-    function deletePolicy(id) {
-        if (confirm("Delete this policy?")) {
-            window.location.href = `/policy/${id}/delete`;
-        }
-    }
 </script>
 
 </body>

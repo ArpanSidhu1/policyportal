@@ -29,57 +29,118 @@ public class ViewController {
     @Autowired
     private PaymentService paymentService;
 
+    @Autowired
+    private PolicySessionService policySessionService;
+
     @GetMapping("/create-policy")
     public String showCreatePolicyForm(
-            @RequestParam(required = false) Long id,
+            @RequestParam(name = "id", required = false) Long id,
+            @RequestParam(required = false) String mode,
             Model model) {
 
         if (id != null) {
             // Existing customer flow
             Customer customer = customerService.getById(id); // fetch from DB
+            String policyStatus = policySessionService.getPolicyStatus(id);
             model.addAttribute("customer", customer);
+            model.addAttribute("policyStatus",policyStatus);
         } else {
             // New customer flow
+            System.out.println("Creating new customer form (no ID provided)");
             model.addAttribute("customer", new Customer());
         }
+
+        boolean isView = "view".equalsIgnoreCase(mode);
+        boolean isEdit = "edit".equalsIgnoreCase(mode);
+
+        model.addAttribute("isView", isView);
+        model.addAttribute("isEdit", isEdit);
 
         return "create-policy";
     }
 
     @GetMapping("/health/{id}")
-    public String healthPage(@PathVariable Long id, Model model) {
+    public String healthPage(@PathVariable Long id,
+                             @RequestParam(required = false) String mode,
+                             Model model) {
 
         Health health = healthService.findByCustomerId(id)
                 .orElse(new Health());
-
+        String policyStatus = policySessionService.getPolicyStatus(id);
         model.addAttribute("health", health);
         model.addAttribute("customerId", id);
+        model.addAttribute("policyStatus",policyStatus);
+
+        // flags
+        boolean isView = "view".equalsIgnoreCase(mode);
+        boolean isEdit = "edit".equalsIgnoreCase(mode);
+
+        model.addAttribute("isView", isView);
+        model.addAttribute("isEdit", isEdit);
 
         return "health";
     }
 
     @GetMapping("/kyc/{id}")
-    public String kycPage(@PathVariable Long id, Model model) {
+    public String kycPage(@PathVariable Long id,
+                          @RequestParam(required = false) String mode,
+                          Model model) {
         Kyc kyc = kycService.findByCustomerId(id)
                 .orElse(new Kyc());
+        String policyStatus = policySessionService.getPolicyStatus(id);
+
         model.addAttribute("kyc", kyc);
         model.addAttribute("customerId", id);
+
+
+        // flags
+        boolean isView = "view".equalsIgnoreCase(mode);
+        boolean isEdit = "edit".equalsIgnoreCase(mode);
+
+        model.addAttribute("policyStatus",policyStatus);
+        model.addAttribute("isView", isView);
+        model.addAttribute("isEdit", isEdit);
+
         return "kyc";
     }
 
     @GetMapping("/proposal/{id}")
-    public String proposalPage(@PathVariable Long id, Model model) {
+    public String proposalPage(@PathVariable Long id,
+                              @RequestParam(required = false) String mode,
+                              Model model) {
         Proposal proposal = proposalService.findByCustomerId(id).orElse(new Proposal());
+        String policyStatus = policySessionService.getPolicyStatus(id);
         model.addAttribute("proposal",proposal);
         model.addAttribute("customerId", id);
+
+        // flags
+        boolean isView = "view".equalsIgnoreCase(mode);
+        boolean isEdit = "edit".equalsIgnoreCase(mode);
+
+        model.addAttribute("policyStatus",policyStatus);
+        model.addAttribute("isView", isView);
+        model.addAttribute("isEdit", isEdit);
+
         return "proposal";
     }
 
     @GetMapping("/payment/{id}")
-    public String paymentPage(@PathVariable Long id, Model model) {
+    public String paymentPage(@PathVariable Long id,
+                              @RequestParam(required = false) String mode,
+                              Model model) {
         Payment payment = paymentService.findByCustomerId(id).orElse(new Payment());
+        String policyStatus = policySessionService.getPolicyStatus(id);
         model.addAttribute("payment", payment);
         model.addAttribute("customerId", id);
+
+        // flags
+        boolean isView = "view".equalsIgnoreCase(mode);
+        boolean isEdit = "edit".equalsIgnoreCase(mode);
+
+        model.addAttribute("isView", isView);
+        model.addAttribute("policyStatus",policyStatus);
+        model.addAttribute("isEdit", isEdit);
+
         return "payment";
     }
 

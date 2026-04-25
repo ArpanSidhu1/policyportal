@@ -25,5 +25,10 @@ public class CustomerService {
         return custRepo.findAll();
     }
 
+    public Boolean deletePolicy(Long id) {
+        custRepo.deleteById(id);
+        return true;
+    }
+
 }
 

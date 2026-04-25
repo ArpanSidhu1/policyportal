@@ -13,26 +13,20 @@ public class HealthService {
     @Autowired
     private healthRepo healthRepo;
 
-    public Health save(Health health) {
-        // Check if health record already exists for this customer
+    public boolean save(Health health) {
         Optional<Health> existingHealth = healthRepo.findByCustomerId(health.getCustomerId());
         if (existingHealth.isPresent()) {
-            // Update existing record
             Health existing = existingHealth.get();
             existing.setHeight(health.getHeight());
             existing.setWeight(health.getWeight());
             existing.setSmoking(health.getSmoking());
             existing.setDrinking(health.getDrinking());
             Health saved = healthRepo.save(existing);
-            System.out.println("DEBUG: Health entity after update - ID: " + saved.getId());
-            return saved;
+            return false;
         } else {
-            System.out.println("DEBUG: Creating new health record - ID: " + health.getId());
-            // Ensure ID is null for new record to let database auto-generate
             health.setId(null);
             Health saved = healthRepo.save(health);
-            System.out.println("DEBUG: Health entity after create - ID: " + saved.getId());
-            return saved;
+            return true;
         }
     }
 

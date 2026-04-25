@@ -13,7 +13,7 @@ public class KycService {
     @Autowired
     private kycRepo kycRepo;
 
-    public Kyc save(Kyc kyc) {
+    public boolean save(Kyc kyc) {
 
         // Check if KYC record already exists for this customer
         Optional<Kyc> existingKyc = kycRepo.findByCustomerId(kyc.getCustomerId());
@@ -23,11 +23,11 @@ public class KycService {
             existing.setDocType(kyc.getDocType());
             existing.setDocNo(kyc.getDocNo());
             Kyc saved = kycRepo.save(existing);
-            return saved;
+            return false;
         } else {
             kyc.setId(null);
             Kyc saved = kycRepo.save(kyc);
-            return saved;
+            return true;
         }
     }
 

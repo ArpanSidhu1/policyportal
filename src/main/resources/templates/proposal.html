@@ -34,36 +34,94 @@
     <!-- ── Right Content ──────────────────────────────────────────────── -->
     <div class="content-area">
         <div class="tab-bar px-3">
-            <a class="tab-step done"   th:href="@{/create-policy}"><div class="step-num">1</div> Customer</a>
-            <a class="tab-step done"   th:href="@{/health/{id}(id=${customerId})}">       <div class="step-num">2</div> Health</a>
-            <a class="tab-step done"   th:href="@{/kyc/{id}(id=${customerId})}">          <div class="step-num">3</div> KYC</a>
-            <a class="tab-step active" th:href="@{/proposal/{id}(id=${customerId})}">     <div class="step-num">4</div> Proposal</a>
-            <a class="tab-step"        th:href="@{/payment/{id}(id=${customerId})}">      <div class="step-num">5</div> Payment</a>
+            <!-- Customer Step - Always accessible -->
+            <a th:href="@{/create-policy(id=${customerId})}" 
+               th:classappend="${policyStatus == 'CUSTOMER' or policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'tab-step done' : 'tab-step disabled'}"
+               th:style="${policyStatus != 'CUSTOMER' and policyStatus != 'HEALTH' and policyStatus != 'KYC' and policyStatus != 'PROPOSAL' and policyStatus != 'PAYMENT' and policyStatus != 'COMPLETED' ? 'pointer-events: none; opacity: 0.5;' : ''}">
+                <div class="step-num">1</div> Customer
+            </a>
+            
+            <!-- Health Step - Accessible if CUSTOMER completed or higher -->
+            <a th:href="@{/health/{id}(id=${customerId})}" 
+               th:classappend="${policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'tab-step done' : 'tab-step disabled'}"
+               th:style="${policyStatus != 'HEALTH' and policyStatus != 'KYC' and policyStatus != 'PROPOSAL' and policyStatus != 'PAYMENT' and policyStatus != 'COMPLETED' ? 'pointer-events: none; opacity: 0.5;' : ''}">
+                <div class="step-num">2</div> Health
+            </a>
+            
+            <!-- KYC Step - Accessible if HEALTH completed or higher -->
+            <a th:href="@{/kyc/{id}(id=${customerId})}" 
+               th:classappend="${policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'tab-step done' : 'tab-step disabled'}"
+               th:style="${policyStatus != 'KYC' and policyStatus != 'PROPOSAL' and policyStatus != 'PAYMENT' and policyStatus != 'COMPLETED' ? 'pointer-events: none; opacity: 0.5;' : ''}">
+                <div class="step-num">3</div> KYC
+            </a>
+            
+            <!-- Proposal Step - Current step -->
+            <a class="tab-step active" th:href="@{/proposal/{id}(id=${customerId})}">
+                <div class="step-num">4</div> Proposal
+            </a>
+            
+            <!-- Payment Step - Accessible if PROPOSAL completed or higher -->
+            <a th:if="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
+               class="tab-step" 
+               th:href="@{/payment/{id}(id=${customerId})}"
+               th:classappend="${policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
+                <div class="step-num">5</div> Payment
+            </a>
+            <a th:unless="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
+               class="tab-step disabled" 
+               style="pointer-events: none; opacity: 0.5;">
+                <div class="step-num">5</div> Payment
+            </a>
         </div>
         <div class="page-wrapper">
             <aside class="prog-sidebar">
                 <div class="sidebar-card">
                     <div class="sidebar-header"><h6>Policy Progress</h6><p>Complete all 5 steps</p></div>
-                    <a class="sidebar-step done" th:href="@{/create-policy}">
+                    <!-- Customer Step - Always accessible -->
+                    <a th:href="@{/create-policy(id=${customerId})}" 
+                       th:classappend="${policyStatus == 'CUSTOMER' or policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'sidebar-step done' : 'sidebar-step disabled'}"
+                       th:style="${policyStatus != 'CUSTOMER' and policyStatus != 'HEALTH' and policyStatus != 'KYC' and policyStatus != 'PROPOSAL' and policyStatus != 'PAYMENT' and policyStatus != 'COMPLETED' ? 'pointer-events: none; opacity: 0.5;' : ''}">
                         <div class="sb-num">1</div>
                         <div><div class="sb-label">Customer</div><div class="sb-desc">Personal details</div></div>
-                        <span class="sb-check">&#10003;</span>
+                        <span th:if="${policyStatus == 'CUSTOMER' or policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" class="sb-check">&#10003;</span>
                     </a>
-                    <a class="sidebar-step done" th:href="@{/health/{id}(id=${customerId})}">
+                    
+                    <!-- Health Step - Accessible if CUSTOMER completed or higher -->
+                    <a th:href="@{/health/{id}(id=${customerId})}" 
+                       th:classappend="${policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'sidebar-step done' : 'sidebar-step disabled'}"
+                       th:style="${policyStatus != 'HEALTH' and policyStatus != 'KYC' and policyStatus != 'PROPOSAL' and policyStatus != 'PAYMENT' and policyStatus != 'COMPLETED' ? 'pointer-events: none; opacity: 0.5;' : ''}">
                         <div class="sb-num">2</div>
                         <div><div class="sb-label">Health</div><div class="sb-desc">BMI &amp; habits</div></div>
-                        <span class="sb-check">&#10003;</span>
+                        <span th:if="${policyStatus == 'HEALTH' or policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" class="sb-check">&#10003;</span>
                     </a>
-                    <a class="sidebar-step done" th:href="@{/kyc/{id}(id=${customerId})}">
+                    
+                    <!-- KYC Step - Accessible if HEALTH completed or higher -->
+                    <a th:href="@{/kyc/{id}(id=${customerId})}" 
+                       th:classappend="${policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'sidebar-step done' : 'sidebar-step disabled'}"
+                       th:style="${policyStatus != 'KYC' and policyStatus != 'PROPOSAL' and policyStatus != 'PAYMENT' and policyStatus != 'COMPLETED' ? 'pointer-events: none; opacity: 0.5;' : ''}">
                         <div class="sb-num">3</div>
                         <div><div class="sb-label">KYC</div><div class="sb-desc">Identity proof</div></div>
-                        <span class="sb-check">&#10003;</span>
+                        <span th:if="${policyStatus == 'KYC' or policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" class="sb-check">&#10003;</span>
                     </a>
+                    
+                    <!-- Proposal Step - Current step -->
                     <a class="sidebar-step active" th:href="@{/proposal/{id}(id=${customerId})}">
                         <div class="sb-num">4</div>
                         <div><div class="sb-label">Proposal</div><div class="sb-desc">Policy &amp; coverage</div></div>
                     </a>
-                    <a class="sidebar-step" th:href="@{/payment/{id}(id=${customerId})}">
+                    
+                    <!-- Payment Step - Accessible if PROPOSAL completed or higher -->
+                    <a th:if="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
+                       class="sidebar-step" 
+                       th:href="@{/payment/{id}(id=${customerId})}"
+                       th:classappend="${policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED' ? 'done' : ''}">
+                        <div class="sb-num">5</div>
+                        <div><div class="sb-label">Payment</div><div class="sb-desc">UPI / Card</div></div>
+                        <span th:if="${policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" class="sb-check">&#10003;</span>
+                    </a>
+                    <a th:unless="${policyStatus == 'PROPOSAL' or policyStatus == 'PAYMENT' or policyStatus == 'COMPLETED'}" 
+                       class="sidebar-step disabled" 
+                       style="pointer-events: none; opacity: 0.5;">
                         <div class="sb-num">5</div>
                         <div><div class="sb-label">Payment</div><div class="sb-desc">UPI / Card</div></div>
                     </a>
@@ -84,12 +142,16 @@
                     <p class="text-muted small mb-0">Step 4 of 5 — Choose your policy type and coverage</p>
                 </div>
                 <form th:action="@{/proposal/{id}(id=${customerId})}" th:object="${proposal}" method="post">
+                    <!-- Add disabled attribute for view mode -->
+                    <div th:if="${isView}" class="alert alert-info mb-3">
+                        <i class="bi bi-info-circle me-2"></i>You are in view mode - form fields are disabled
+                    </div>
                     <div class="section-card">
                         <div class="section-title">Policy Information</div>
                         <div class="row g-4">
                             <div class="col-md-6">
                                 <label class="field-label">Policy Type</label>
-                                <select class="form-select" th:field="*{policyType}" required>
+                                <select class="form-select" th:field="*{policyType}" required th:disabled="${isView}">
                                     <option value="">-- Select --</option>
                                     <option value="HEALTH">Health</option>
                                     <option value="LIFE">Life</option>
@@ -99,7 +161,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="field-label">Coverage Amount (₹)</label>
-                                <input type="number" class="form-control" th:field="*{coverageAmount}" placeholder="500000" required/>
+                                <input type="number" class="form-control" th:field="*{coverageAmount}" placeholder="500000" required th:disabled="${isView}"/>
                             </div>
                         </div>
                     </div>
@@ -108,11 +170,11 @@
                         <div class="row g-4">
                             <div class="col-md-4">
                                 <label class="field-label">Nominee Name</label>
-                                <input type="text" class="form-control" th:field="*{nomineeName}" placeholder="Ravi Sidhu" required/>
+                                <input type="text" class="form-control" th:field="*{nomineeName}" placeholder="Ravi Sidhu" required th:disabled="${isView}"/>
                             </div>
                             <div class="col-md-4">
                                 <label class="field-label">Relation</label>
-                                <select class="form-select" th:field="*{relation}" required>
+                                <select class="form-select" th:field="*{relation}" required th:disabled="${isView}">
                                     <option value="">-- Select --</option>
                                     <option value="Father">Father</option>
                                     <option value="Mother">Mother</option>
@@ -123,13 +185,30 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="field-label">Tenure (Years)</label>
-                                <input type="number" class="form-control" th:field="*{tenure}" placeholder="5" min="1" max="30" required/>
+                                <input type="number" class="form-control" th:field="*{tenure}" placeholder="5" min="1" max="30" required th:disabled="${isView}"/>
                             </div>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between px-1">
-                        <a th:href="@{/kyc/{id}(id=${customerId})}" class="btn btn-outline-secondary px-4 py-2 rounded-3">&larr; Back</a>
-                        <button type="submit" class="btn btn-primary px-5 py-2">Save &amp; Next &rarr;</button>
+                        <!-- Back button - maintain view mode -->
+                        <a th:href="@{/kyc/{id}(id=${customerId}, mode=${isView ? 'view' : null})}" 
+                           class="btn btn-outline-secondary px-4 py-2 rounded-3">
+                            &larr; Back
+                        </a>
+                        
+                        <!-- Save button ONLY when NOT in view mode -->
+                        <button type="submit" 
+                                class="btn btn-primary px-5 py-2" 
+                                th:if="${isView == null or !isView}">
+                            Save &amp; Next &rarr;
+                        </button>
+                        
+                        <!-- View Next button when in view mode -->
+                        <a th:if="${isView != null and isView}"
+                           th:href="@{/payment/{id}(id=${customerId}, mode='view')}"
+                           class="btn btn-primary px-5 py-2">
+                            Next &rarr;
+                        </a>
                     </div>
                 </form>
             </div>

@@ -1,16 +1,11 @@
 package com.example.policyportal.Controller;
 
+import com.example.policyportal.Enums.PolicyStatus;
 import com.example.policyportal.Models.*;
 import com.example.policyportal.Service.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,18 +35,6 @@ public class PolicyController {
     @Autowired
     private PolicySessionService policySessionService;
 
-    @RequestMapping("get-policy-list")
-    public ResponseEntity<Map<Integer, String>> getPolicyList() {
-        Map<Integer, String> map = new LinkedHashMap<>();
-        map.put(1, "Abc Insurance");
-        map.put(2, "Bcd Insurance");
-
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .header("Custom-Header", "PolicyData")
-                .body(map);
-    }
-
     @PostMapping("/create-policy")
     public String saveCustomer(
             @ModelAttribute("customer") Customer customer,
@@ -76,10 +59,12 @@ public class PolicyController {
 
         try {
             health.setCustomerId(id);
-            logger.info("Saving health details for customer ID: {}", id);
-            
-            Health saved = healthService.save(health);
-            logger.info("Health details saved successfully with ID: {}", saved.getId());
+            boolean isNewRecord = healthService.save(health);
+            System.out.println("Is New Record : " +isNewRecord);
+            if (isNewRecord) {
+                System.out.println("Updating Policy Status");
+                policySessionService.updatePolicyStatus(id, PolicyStatus.HEALTH);
+            }
             
             ra.addFlashAttribute("success", "Health details saved successfully!");
             return "redirect:/kyc/" + id;
@@ -98,7 +83,10 @@ public class PolicyController {
             RedirectAttributes ra) {
         try {
             kyc.setCustomerId(id);
-            Kyc saved = kycService.save(kyc);
+            boolean isNewRecord = kycService.save(kyc);
+            if (isNewRecord) {
+                policySessionService.updatePolicyStatus(id, PolicyStatus.KYC);
+            }
             ra.addFlashAttribute("success", "KYC details saved successfully!");
             return "redirect:/proposal/" + id;
         } catch (Exception e) {
@@ -115,7 +103,10 @@ public class PolicyController {
             RedirectAttributes ra) {
         try {
             proposal.setCustomerId(id);
-            Proposal saved = proposalService.save(proposal);
+            boolean isNewRecord = proposalService.save(proposal);
+            if (isNewRecord) {
+                policySessionService.updatePolicyStatus(id, PolicyStatus.PROPOSAL);
+            }
             ra.addFlashAttribute("success", "Proposal details saved successfully!");
             return "redirect:/payment/" + id;
         } catch (Exception e) {
@@ -132,7 +123,13 @@ public class PolicyController {
             RedirectAttributes ra) {
         try {
             payment.setCustomerId(id);
-            Payment saved = paymentService.save(payment);
+            boolean isNewRecord = paymentService.save(payment);
+            
+            // Only update policy status if it's a new record
+            if (isNewRecord) {
+                policySessionService.updatePolicyStatus(id, PolicyStatus.PAYMENT);
+            }
+            
             ra.addFlashAttribute("success", "Payment processed successfully!");
             return "redirect:/policies";
         } catch (Exception e) {
@@ -140,6 +137,26 @@ public class PolicyController {
             ra.addFlashAttribute("error", "Failed to process payment: " + e.getMessage());
             return "redirect:/payment/" + id;
         }
+    }
+
+    @GetMapping("/delete-policy/{id}")
+    public String deletePolicy(@PathVariable Long id,
+                               RedirectAttributes redirectAttributes) {
+        try {
+            Boolean deleted = customerService.deletePolicy(id);
+
+            if (deleted) {
+                redirectAttributes.addFlashAttribute("successMessage", "Policy deleted successfully!");
+            } else {
+                redirectAttributes.addFlashAttribute("errorMessage", "Failed to delete policy.");
+            }
+
+        } catch (Exception e) {
+            logger.error("Delete failed: {}", e.getMessage(), e);
+            redirectAttributes.addFlashAttribute("errorMessage", "Something went wrong!");
+        }
+
+        return "redirect:/policies";
     }
 
 }
