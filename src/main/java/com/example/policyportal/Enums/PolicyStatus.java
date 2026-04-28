@@ -7,7 +7,8 @@ public enum PolicyStatus {
     PROPOSAL("Proposal"),
     PAYMENT("Payment"),
     COMPLETED("Completed"),
-    CANCELLED("Cancelled");
+    CANCELLED("Cancelled"),
+    VERIFIED("Verified");
 
     private final String displayName;
 
@@ -40,6 +41,8 @@ public enum PolicyStatus {
                 return PAYMENT;
             case PAYMENT:
                 return COMPLETED;
+            case VERIFIED:
+                return VERIFIED;
             default:
                 return currentStage;
         }
@@ -57,6 +60,8 @@ public enum PolicyStatus {
                 return PROPOSAL;
             case COMPLETED:
                 return PAYMENT;
+            case VERIFIED:
+                return VERIFIED;
             default:
                 return currentStage;
         }

@@ -21,8 +21,9 @@ public class PolicySession {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "customer_id", nullable = false)
-    private Long customerId;
+    @OneToOne
+    @JoinColumn(name = "customer_id")
+    private Customer customer;
 
     @Column(name = "policy_status", nullable = false)
     @Enumerated(EnumType.STRING)
@@ -54,6 +55,7 @@ public class PolicySession {
     }
 
     public void moveToStage(PolicyStatus newStage) {
+        System.out.println("New Stage is this : "+newStage);
         this.policyStatus = newStage;
     }
 

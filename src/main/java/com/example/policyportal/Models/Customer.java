@@ -1,6 +1,7 @@
 package com.example.policyportal.Models;
 
 import com.example.policyportal.Enums.Gender;
+import com.example.policyportal.Enums.PolicyStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,6 +20,9 @@ public class Customer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @OneToOne(mappedBy = "customer")
+    private PolicySession policySession;
 
     @Column(nullable = false,length = 255)
     private String name;

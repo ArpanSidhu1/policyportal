@@ -1,8 +1,13 @@
 package com.example.policyportal.Controller;
 
+import com.example.policyportal.Enums.PolicyStatus;
+import com.example.policyportal.Enums.Role;
 import com.example.policyportal.Models.*;
 import com.example.policyportal.Service.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,22 +37,23 @@ public class ViewController {
     @Autowired
     private PolicySessionService policySessionService;
 
+    @Autowired
+    private UserService userService;
+
     @GetMapping({"/create-policy", "/create-policy/{id}"})
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AGENT')")
     public String showCreatePolicyForm(
             @PathVariable(name = "id", required = false) Long pathId,
             @RequestParam(name = "id", required = false) Long queryId,
             @RequestParam(required = false) String mode,
             Model model) {
-        
+
         // Use path parameter if available, otherwise use query parameter
         Long id = pathId != null ? pathId : queryId;
 
         if (id != null) {
             // Existing customer flow
             Customer customer = customerService.getById(id); // fetch from DB
-            System.out.println("DEBUG: Retrieved customer with ID: " + id);
-            System.out.println("DEBUG: Customer object: " + customer);
-            System.out.println("DEBUG: Customer ID from object: " + (customer != null ? customer.getId() : "customer is null"));
             String policyStatus = policySessionService.getPolicyStatus(id);
             model.addAttribute("customer", customer);
             model.addAttribute("policyStatus",policyStatus);
@@ -62,11 +68,13 @@ public class ViewController {
 
         model.addAttribute("isView", isView);
         model.addAttribute("isEdit", isEdit);
+        model.addAttribute("currentUser", userService.getCurrentUser());
 
         return "create-policy";
     }
 
     @GetMapping("/health/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AGENT')")
     public String healthPage(@PathVariable Long id,
                              @RequestParam(required = false) String mode,
                              Model model) {
@@ -89,6 +97,7 @@ public class ViewController {
     }
 
     @GetMapping("/kyc/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AGENT')")
     public String kycPage(@PathVariable Long id,
                           @RequestParam(required = false) String mode,
                           Model model) {
@@ -112,6 +121,7 @@ public class ViewController {
     }
 
     @GetMapping("/proposal/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AGENT')")
     public String proposalPage(@PathVariable Long id,
                               @RequestParam(required = false) String mode,
                               Model model) {
@@ -132,6 +142,7 @@ public class ViewController {
     }
 
     @GetMapping("/payment/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AGENT')")
     public String paymentPage(@PathVariable Long id,
                               @RequestParam(required = false) String mode,
                               Model model) {
@@ -152,10 +163,17 @@ public class ViewController {
     }
 
     @GetMapping("/policies")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'AGENT', 'USER')")
     public String policyListing(Model model) {
-
         List<Customer> customers = customerService.getAll();
-        
+        Role currentRole = userService.getCurrentUser().getRole();
+        if(currentRole == Role.ROLE_MANAGER){
+            customers = customers.stream()
+                    .filter(c -> c.getPolicySession() != null &&
+                            c.getPolicySession().getPolicyStatus() == PolicyStatus.VERIFIED
+                           || c.getPolicySession().getPolicyStatus() == PolicyStatus.COMPLETED)
+                    .toList();
+        }
         // Calculate real statistics
         int totalPolicies = customers.size();
         int activePolicies = (int) customers.stream().filter(c -> c.getId() != null && c.getId() % 2 == 0).count(); // Example logic
@@ -168,7 +186,10 @@ public class ViewController {
         model.addAttribute("activePolicies", activePolicies);
         model.addAttribute("pendingPolicies", pendingPolicies);
         model.addAttribute("monthlyPolicies", monthlyPolicies);
-        
+        model.addAttribute("currentUser", userService.getCurrentUser());
+
+        System.out.println("Current Role of User  : "+userService.getCurrentUser().getRole());
+
         return "policies";
     }
 

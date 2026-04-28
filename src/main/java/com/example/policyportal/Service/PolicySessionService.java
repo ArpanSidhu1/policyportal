@@ -1,10 +1,13 @@
 package com.example.policyportal.Service;
 
 import com.example.policyportal.Enums.PolicyStatus;
+import com.example.policyportal.Models.Customer;
 import com.example.policyportal.Models.PolicySession;
+import com.example.policyportal.Repository.custRepo;
 import com.example.policyportal.Repository.policySessionRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,15 +18,26 @@ public class PolicySessionService {
     @Autowired
     private policySessionRepo policySessionRepository;
 
+    @Autowired
+    private custRepo custRepo;
+
     public PolicySession save(PolicySession policySession) {
         return policySessionRepository.save(policySession);
     }
 
     public PolicySession createNewSession(Long customerId) {
+
+        // Fetch customer from DB
+        Customer customer = custRepo.findById(customerId)
+                .orElseThrow(() -> new RuntimeException("Customer not found with id: " + customerId));
+
+        // Build session
         PolicySession session = PolicySession.builder()
-                .customerId(customerId)
+                .customer(customer)
                 .policyStatus(PolicyStatus.CUSTOMER)
                 .build();
+
+        // Save and return
         return policySessionRepository.save(session);
     }
 
@@ -55,11 +69,18 @@ public class PolicySessionService {
         policySessionRepository.deleteByCustomerId(customerId);
     }
 
+    @Transactional
     public void updatePolicyStatus(Long customerId, PolicyStatus newStatus) {
+        System.out.println("New Status Session  : "+newStatus);
         Optional<PolicySession> sessionOpt = policySessionRepository.findByCustomerId(customerId);
+        System.out.println("Session Opt found: " + sessionOpt.isPresent());
+        
         sessionOpt.ifPresent(session -> {
+            System.out.println("Current status before update: " + session.getPolicyStatus());
             session.moveToStage(newStatus);
-            policySessionRepository.save(session);
+            PolicySession saved = policySessionRepository.save(session);
+            System.out.println("Status after save: " + saved.getPolicyStatus());
+            System.out.println("Saved session ID: " + saved.getId());
         });
     }
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <title>Policy Portal</title>
 
@@ -151,15 +152,7 @@
 </head>
 
 <body>
-
-<!-- NAVBAR -->
-<nav class="navbar navbar-dark bg-dark px-4 py-3">
-    <span class="navbar-brand fw-semibold">
-        <i class="bi bi-shield-check me-2"></i>PolicyPortal
-    </span>
-    <span class="text-muted small">Policy Listing</span>
-</nav>
-
+<div th:replace="fragments/navbar :: userNavbar"></div>
 <div class="app-shell">
 
     <!-- SIDEBAR -->
@@ -178,7 +171,7 @@
 
         <span class="nav-section">Account</span>
 
-        <a th:href="@{/}">
+        <a th:href="@{/dashboard}">
             🏠 Dashboard
         </a>
 
@@ -193,7 +186,7 @@
         <!-- HEADER -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h4 class="fw-bold mb-1">Policy Listings</h4>
+                <h4 class="fw-bold mb-1">Policy Listings 2</h4>
                 <small class="text-muted">Manage all policies</small>
             </div>
 
@@ -272,8 +265,6 @@
 
                     <td>
                         <div class="d-flex align-items-center gap-2">
-                            <div class="customer-avatar"
-                                 th:text="${#strings.substring(customer.name,0,1)}">A</div>
                             <div>
                                 <div class="fw-semibold" th:text="${customer.name}">Name</div>
                                 <small class="text-muted" th:text="${customer.email}">email</small>
@@ -282,10 +273,15 @@
                     </td>
 
                     <td>
-                        <span th:if="${customer.id % 2 == 0}"
-                              class="status-badge bg-success text-white">Active</span>
-                        <span th:unless="${customer.id % 2 == 0}"
-                              class="status-badge bg-warning text-dark">Pending</span>
+                    <span th:if="${customer.policySession != null}"
+                          th:text="${customer.policySession.policyStatus}"
+                          class="status-badge bg-info text-white">
+                    </span>
+
+                    <span th:if="${customer.policySession == null}"
+                          class="status-badge bg-secondary text-white">
+                         No Session
+                    </span>
                     </td>
 
                     <td th:text="${#temporals.format(customer.createdAt, 'dd MMM yyyy')}"></td>
@@ -299,6 +295,14 @@
                                 th:onclick="'window.location.href=\'/create-policy/' + ${customer.id} + '?mode=edit\''">
                             <i class="bi bi-pencil"></i>
                         </button>
+
+                        <a class="btn btn-sm btn-outline-success action-btn"
+                           sec:authorize="hasAnyRole('ROLE_ADMIN','ROLE_MANAGER','ROLE_AGENT')"
+                           th:href="@{'/verify-policy/' + ${customer.id}}"
+                           onclick="return confirm('Are you sure you want to verify this policy?')">
+                            <i class="bi bi-check-circle"></i>
+                        </a>
+
                         <a class="btn btn-sm btn-outline-danger action-btn"
                            th:href="@{'/delete-policy/' + ${customer.id}}"
                            onclick="return confirm('Are you sure you want to delete this policy?')">

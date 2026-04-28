@@ -130,7 +130,7 @@ public class PolicyController {
             
             // Only update policy status if it's a new record
             if (isNewRecord) {
-                policySessionService.updatePolicyStatus(id, PolicyStatus.PAYMENT);
+                policySessionService.updatePolicyStatus(id, PolicyStatus.COMPLETED);
             }
             
             ra.addFlashAttribute("success", "Payment processed successfully!");
@@ -160,6 +160,20 @@ public class PolicyController {
         }
 
         return "redirect:/policies";
+    }
+
+    @GetMapping("/verify-policy/{id}")
+    public String verifyPolicy(@PathVariable Long id, RedirectAttributes ra) {
+        try {
+            System.out.println("It is showing as verified");
+            policySessionService.updatePolicyStatus(id, PolicyStatus.VERIFIED);
+            ra.addFlashAttribute("successMessage", "Policy verified successfully!");
+            return "redirect:/policies";
+        } catch (Exception e) {
+            logger.error("Verify failed: {}", e.getMessage(), e);
+            ra.addFlashAttribute("errorMessage", "Something went wrong!");
+            return "redirect:/policies";
+        }
     }
 
 }

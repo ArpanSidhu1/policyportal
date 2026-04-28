@@ -50,7 +50,7 @@ public class CustomerService {
     }
 
     public List<Customer> getAll() {
-        return custRepo.findAll();
+        return custRepo.findAllWithPolicyStatus();
     }
 
     public Boolean deletePolicy(Long id) {
